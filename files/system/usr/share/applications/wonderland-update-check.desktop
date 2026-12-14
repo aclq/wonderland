@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Check for updates
+Exec=xfce4-terminal --title=Updates --command="wonderland-update --check"
+Icon=system-software-update
+Terminal=false
+Categories=System;

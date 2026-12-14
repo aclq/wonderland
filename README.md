@@ -19,10 +19,6 @@ sudo bootc switch ghcr.io/aclq/wonderland:latest
 sudo systemctl reboot
 ```
 
-## Fingerprint
-
-Enrolment cannot ship in the image. After the first boot, run `fprintd-enroll` and touch the reader. If it says `NoSuchDevice`, check `systemctl status python3-validity`.
-
 ## Build
 
 ```

@@ -6,10 +6,6 @@ modules:
         destination: /
 
   - type: dnf
-    repos:
-      cleanup: true
-      copr:
-        - sneexy/python-validity
     install:
       install-weak-deps: true
       allow-erasing: true
@@ -17,27 +13,15 @@ modules:
         - thermald
         - tlp
         - tlp-rdw
-        - python3-validity
-        - open-fprintd
-        - fprintd-clients
-        - fprintd-clients-pam
         - lm_sensors
         - brightnessctl
         - guvcview
-
-  - type: script
-    scripts:
-      - enable-fingerprint.sh
 
   - type: systemd
     system:
       enabled:
         - thermald
         - tlp
-        - python3-validity
-        - open-fprintd
-        - open-fprintd-resume
-        - open-fprintd-suspend
         - fwupd-refresh.timer
       masked:
         - systemd-rfkill.service

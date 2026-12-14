@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Update system
+Exec=xfce4-terminal --title=Updates --command="wonderland-update"
+Icon=system-software-update
+Terminal=false
+Categories=System;

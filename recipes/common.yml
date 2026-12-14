@@ -21,6 +21,12 @@ modules:
         - xarchiver
         - evince
         - gnome-disk-utility
+        - gparted
+        - baobab
+        - smartmontools
+        - exfatprogs
+        - ntfs-3g
+        - rsync
         - system-config-printer
         - xdg-desktop-portal-gtk
         - mc
