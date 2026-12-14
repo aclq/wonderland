@@ -1,0 +1,68 @@
+---
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: dnf
+    install:
+      packages:
+        - greybird-light-theme
+        - greybird-xfwm4-theme
+        - gtk-murrine-engine
+        - papirus-icon-theme
+        - bluecurve-icon-theme
+        - xfwm4-themes
+        - fwupd
+        - pavucontrol
+        - blueman
+        - galculator
+        - xarchiver
+        - evince
+        - gnome-disk-utility
+        - system-config-printer
+        - xdg-desktop-portal-gtk
+        - mc
+        - btop
+        - unzip
+        - zip
+        - ImageMagick
+        - ncdu
+        - tree
+        - wget
+        - bat
+        - git
+        - neovim
+        - cmake
+        - gcc
+        - gcc-c++
+        - make
+        - pkgconf-pkg-config
+        - jq
+        - ripgrep
+        - fd-find
+        - python3-pip
+        - podman
+
+  - type: brew
+    brew-analytics: false
+
+  - type: default-flatpaks
+    configurations:
+      - notify: false
+        scope: system
+        install:
+          - io.github.kolunmi.Bazaar
+          - org.mozilla.firefox
+          - org.mozilla.Thunderbird
+          - org.libreoffice.LibreOffice
+          - org.videolan.VLC
+          - org.qbittorrent.qBittorrent
+          - org.gimp.GIMP
+          - com.spotify.Client
+          - org.keepassxc.KeePassXC
+          - com.github.tchx84.Flatseal
+          - io.missioncenter.MissionCenter
+
+  - type: signing

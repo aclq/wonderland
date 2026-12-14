@@ -1,43 +1,32 @@
 # wonderland &nbsp; [![bluebuild build badge](https://github.com/aclq/wonderland/actions/workflows/build.yml/badge.svg)](https://github.com/aclq/wonderland/actions/workflows/build.yml)
 
-See the [BlueBuild docs](https://blue-build.org/how-to/setup/) for quick setup instructions for setting up your own repository based on this template.
+Personal bootc images built with [BlueBuild](https://blue-build.org). XFCE with a year 2000 look: Greybird theme, Bluecurve icons, one bottom panel with a Start menu, gradient wallpaper.
 
-After setup, it is recommended you update this README to describe your custom image.
+## Images
 
-## Installation
+| Image | For |
+| --- | --- |
+| `ghcr.io/aclq/wonderland:latest` | Desktop or laptop with Intel or AMD graphics |
+| `ghcr.io/aclq/wonderland-nvidia:latest` | Desktop with an NVIDIA card |
+| `ghcr.io/aclq/wonderland-stable:latest` | Fallback when the preview base breaks |
 
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+The base is pinned by digest in the recipe. Replace the digest in `recipes/recipe.yml` and `recipes/recipe-nvidia.yml` to move to a newer base.
 
-To rebase an existing atomic Fedora installation to the latest build:
+## Install
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  bootc switch ghcr.io/aclq/wonderland:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  bootc switch --enforce-container-sigpolicy ghcr.io/aclq/wonderland:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
-
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
-
-## ISO
-
-If build on Fedora Atomic, you can generate an offline ISO with the instructions available [here](https://blue-build.org/how-to/generate-iso/#_top). These ISOs cannot unfortunately be distributed on GitHub for free due to large sizes, so for public projects something else has to be used for hosting.
-
-## Verification
-
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
-
-```bash
-cosign verify --key cosign.pub ghcr.io/aclq/wonderland
 ```
+sudo bootc switch ghcr.io/aclq/wonderland:latest
+sudo systemctl reboot
+```
+
+## Fingerprint
+
+Enrolment cannot ship in the image. After the first boot, run `fprintd-enroll` and touch the reader. If it says `NoSuchDevice`, check `systemctl status python3-validity`.
+
+## Build
+
+```
+bluebuild build recipes/recipe.yml
+```
+
+Shared modules are in `recipes/common.yml`, laptop modules in `recipes/laptop.yml`, extra files in `files/`.

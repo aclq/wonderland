@@ -1,0 +1,9 @@
+---
+name: wonderland-stable
+description: Fallback of wonderland on the stable Fedora XFCE atomic image.
+base-image: quay.io/fedora-ostree-desktops/xfce-atomic
+image-version: "45@sha256:41533f06dd0ec6dc484a6b88b16e40d4941b7a344542407a52313ce728289355"
+
+modules:
+  - from-file: common.yml
+  - from-file: laptop.yml
