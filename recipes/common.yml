@@ -65,9 +65,10 @@ modules:
   - type: dnf
     repos:
       copr:
-        - linuxgamerlife/lgl-essentialsinstall:
-    packages:
-      - lgl-vm-curator
+        - linuxgamerlife/lgl-essentials
+    install:
+      packages:
+        - lgl-vm-curator
 
   - type: brew
     brew-analytics: false
