@@ -1,6 +1,6 @@
 # wonderland &nbsp; [![bluebuild build badge](https://github.com/aclq/wonderland/actions/workflows/build.yml/badge.svg)](https://github.com/aclq/wonderland/actions/workflows/build.yml)
 
-Personal bootc images built with [BlueBuild](https://blue-build.org). XFCE with a year 2000 look: Greybird theme, Bluecurve icons, one bottom panel with a Start menu, gradient wallpaper.
+Personal bootc images built with [BlueBuild](https://blue-build.org). XFCE with a year 2000 look: Greybird theme, Bluecurve icons, one bottom panel with a Start menu.
 
 ## Images
 
