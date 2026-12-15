@@ -4,6 +4,46 @@ description: Fedora XFCE atomic image with a 2000s desktop theme, for Intel and 
 base-image: quay.io/fedora-atomic-desktops-preview/xfce-atomic
 image-version: "45@sha256:fe88f5062a1ebd6348faa44b45fb04448a296c318dadc457a3a95a3b733824c6"
 
+stages:
+  - name: bluecurve
+    from: registry.fedoraproject.org/fedora:44
+
+    modules:
+      - type: script
+        snippets:
+          - >-
+            dnf install -y \
+              --setopt=install_weak_deps=False \
+              git \
+              cmake \
+              gcc \
+              gcc-c++ \
+              make \
+              pkgconf-pkg-config \
+              gtk3-devel \
+              python3-cairo \
+              python3-numpy \
+              python3-pillow \
+              python3-lxml
+
+          - git clone --depth 1 --branch v3.1.0 https://github.com/neeeeow/Bluecurve.git /tmp/Bluecurve
+
+          - >-
+            cmake -S /tmp/Bluecurve
+            -B /tmp/Bluecurve/build
+            -DCMAKE_INSTALL_PREFIX=/usr
+            -DCOMPILE_GTK2_ENGINE=OFF
+
+          - cmake --build /tmp/Bluecurve/build --parallel
+
+          - DESTDIR=/out cmake --install /tmp/Bluecurve/build
+
+          - install -d /out/usr/share/fonts/luxi /out/usr/share/backgrounds/bluecurve
+
+          - install -m 0644 /tmp/Bluecurve/fonts/*.ttf /out/usr/share/fonts/luxi/
+
+          - cp -a /tmp/Bluecurve/wallpapers/. /out/usr/share/backgrounds/bluecurve/
+
 modules:
   - from-file: common.yml
   - from-file: laptop.yml

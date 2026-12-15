@@ -5,6 +5,26 @@ modules:
       - source: system
         destination: /
 
+  - type: copy
+    from: bluecurve
+    src: /out/usr/share/themes/
+    dest: /usr/share/themes/
+
+  - type: copy
+    from: bluecurve
+    src: /out/usr/share/icons/
+    dest: /usr/share/icons/
+
+  - type: copy
+    from: bluecurve
+    src: /out/usr/share/fonts/luxi/
+    dest: /usr/share/fonts/luxi/
+
+  - type: copy
+    from: bluecurve
+    src: /out/usr/share/backgrounds/bluecurve/
+    dest: /usr/share/backgrounds/bluecurve/
+
   - type: os-release
     properties:
       ID: wonderland

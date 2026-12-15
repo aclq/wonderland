@@ -8,7 +8,8 @@
       "1": "magenta"
     },
     "padding": {
-      "right": 2
+      "right": 2,
+      "left": 2
     }
   },
 
