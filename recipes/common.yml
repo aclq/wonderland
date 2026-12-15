@@ -84,6 +84,7 @@ modules:
         - pidgin
         - virt-manager
         - meld
+        - distrobox
 
   - type: dnf
     repos:
@@ -100,7 +101,7 @@ modules:
   - type: dnf
     install:
       packages:
-        - https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.14.1/OneClient_2.14.1_linux_x86_64.rpm
+        - https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.15.0/OneClient_2.15.0_linux_x86_64.rpm
 
   - type: default-flatpaks
     configurations:
