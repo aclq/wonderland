@@ -65,7 +65,8 @@ modules:
   - type: dnf
     repos:
       copr:
-        - linuxgamerlife/lgl-essentials
+        - name: linuxgamerlife/lgl-essentials
+          chroot: fedora-45-x86_64
     install:
       packages:
         - lgl-vm-curator
