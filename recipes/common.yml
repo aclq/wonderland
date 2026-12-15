@@ -5,13 +5,18 @@ modules:
       - source: system
         destination: /
 
+  - type: os-release
+    properties:
+      ID: wonderland
+      NAME: Wonderland
+      PRETTY_NAME: Wonderland
+
   - type: dnf
     install:
       packages:
         - greybird-light-theme
         - greybird-xfwm4-theme
         - gtk-murrine-engine
-        - papirus-icon-theme
         - bluecurve-icon-theme
         - xfwm4-themes
         - fwupd
@@ -39,7 +44,6 @@ modules:
         - wget
         - bat
         - git
-        - neovim
         - cmake
         - gcc
         - gcc-c++
@@ -50,6 +54,20 @@ modules:
         - fd-find
         - python3-pip
         - podman
+        - qemu-system-x86
+        - qemu-system-aarch64
+        - qemu-img
+        - swtpm
+        - edk2-ovmf
+        - virt-viewer
+        - fastfetch
+
+  - type: dnf
+    repos:
+      copr:
+        - linuxgamerlife/lgl-essentialsinstall:
+    packages:
+      - lgl-vm-curator
 
   - type: brew
     brew-analytics: false
@@ -61,14 +79,11 @@ modules:
         install:
           - io.github.kolunmi.Bazaar
           - org.mozilla.firefox
-          - org.mozilla.Thunderbird
-          - org.libreoffice.LibreOffice
           - org.videolan.VLC
           - org.qbittorrent.qBittorrent
           - org.gimp.GIMP
           - com.spotify.Client
-          - org.keepassxc.KeePassXC
           - com.github.tchx84.Flatseal
-          - io.missioncenter.MissionCenter
+          - it.mijorus.gearlever
 
   - type: signing
