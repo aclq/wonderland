@@ -81,6 +81,9 @@ modules:
         - edk2-ovmf
         - virt-viewer
         - fastfetch
+        - pidgin
+        - virt-manager
+        - meld
 
   - type: dnf
     repos:
@@ -93,6 +96,11 @@ modules:
 
   - type: brew
     brew-analytics: false
+
+  - type: dnf
+    install:
+      packages:
+        - https://github.com/Polyfrost/OneLauncher/releases/download/oneclient-2.14.1/OneClient_2.14.1_linux_x86_64.rpm
 
   - type: default-flatpaks
     configurations:
