@@ -85,6 +85,10 @@ modules:
         - virt-manager
         - meld
         - distrobox
+    remove:
+      packages:
+        - firefox
+        - firefox-langpacks
 
   - type: dnf
     repos:
