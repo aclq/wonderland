@@ -45,8 +45,12 @@ stages:
           - cp -a /tmp/Bluecurve/wallpapers/. /out/usr/share/backgrounds/bluecurve/
 
 modules:
+
+  - type: script
+    snippets:
+      - dnf5 --refresh distro-sync -y mesa-dri-drivers mesa-vulkan-drivers mesa-filesystem
+      
   - type: akmods
-    install: []
     nvidia-driver: nvidia-open
 
   - type: kargs
