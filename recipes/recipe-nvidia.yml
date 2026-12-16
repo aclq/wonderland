@@ -2,7 +2,7 @@
 name: wonderland-nvidia
 description: Fedora XFCE atomic image with a 2000s desktop theme and the open NVIDIA driver.
 base-image: quay.io/fedora-ostree-desktops/xfce-atomic
-image-version: rawhide
+image-version: 45
 
 stages:
   - name: bluecurve
